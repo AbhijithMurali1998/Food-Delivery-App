@@ -6,6 +6,9 @@ const List = ({ onAddToCart }) => {
   const [foods, setFoods] = useState([]);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [toast, setToast] = useState("");
+// At top of JSX:
+{toast && <div className="toast-notification">{toast}</div>}
 
   useEffect(() => {
     const fetchData = async () => {
@@ -29,12 +32,12 @@ const List = ({ onAddToCart }) => {
       id: food._id,
       name: food.name,
       price: food.price,
-      image: food.image,
+      image: food.imageUrl || food.image, // supports both old and new backend
       quantity: 1,
     };
-
     onAddToCart(foodItem);
-    alert(`${food.name} has been added to the cart! 🛒`);
+    setToast(`🛒 ${food.name} added to cart!`);
+    setTimeout(() => setToast(""), 3000);
   };
 
   return (

@@ -1,202 +1,227 @@
-/* Body Background */
-body {
-  background: url("../assets/foodm.avif") no-repeat center center/cover;
-  font-family: 'Poppins', sans-serif;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ===== FIX FOR FOOTER ALIGNMENT ===== */
+html, body {
+  height: 100%;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+* {
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: #f5f7fa;
+}
+
+/* ================= MAIN CONTAINER ================= */
+
+.cart-container {
+  flex: 1;   /* IMPORTANT: pushes footer down */
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 40px;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* (rest of your CSS remains SAME below) */
+
+.cart-container h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-weight: 600;
+  font-size: 2rem;
   color: #333;
 }
 
-/* Cart Container */
-.cart-container {
-  max-width: 900px;
-  margin: 60px auto;
-  padding: 2.5rem;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-  backdrop-filter: blur(6px);
-  text-align: center;
-}
+/* ================= CART LIST ================= */
 
-/* Cart Title */
-.cart-container h2 {
-  font-size: 2rem;
-  margin-bottom: 1.5rem;
-  color: #222;
-}
-
-/* Cart List */
 .cart-list {
   list-style: none;
-  padding: 0;
-  margin: 0;
 }
 
-/* Cart Item */
 .cart-item {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  margin-bottom: 1.5rem;
-  padding: 1rem;
-  background-color: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
-  transition: transform 0.3s ease;
-  position: relative;
+  gap: 20px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background: #f9fafc;
+  border-radius: 15px;
+  transition: 0.3s ease;
 }
 
 .cart-item:hover {
-  transform: scale(1.02);
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
 }
 
-/* Food Image */
+/* ================= IMAGE ================= */
+
 .cart-food-image {
-  width: 90px;
-  height: 90px;
+  width: 100px;
+  height: 100px;
   object-fit: cover;
   border-radius: 12px;
-  border: 1px solid #ccc;
+  border: 2px solid #eee;
 }
 
-/* Cart Details */
+/* ================= DETAILS ================= */
+
 .cart-details {
-  flex-grow: 1;
-  text-align: left;
-  color: #444;
+  flex: 1;
 }
 
 .cart-details strong {
   display: block;
   font-size: 1.1rem;
-  margin-bottom: 0.5rem;
+  margin-bottom: 8px;
+  color: #222;
 }
 
-/* Quantity Controls */
+/* ================= QUANTITY CONTROLS ================= */
+
 .quantity-controls {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-top: 10px;
+  margin: 10px 0;
 }
 
 .quantity-controls button {
-  background: #ff5722;
-  color: #fff;
+  width: 32px;
+  height: 32px;
   border: none;
-  padding: 6px 14px;
-  font-size: 16px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ff6a00, #ee0979);
+  color: #fff;
+  font-weight: bold;
   cursor: pointer;
-  border-radius: 50px;
-  transition: background 0.3s ease, transform 0.3s ease;
+  transition: 0.3s ease;
 }
 
 .quantity-controls button:hover {
-  background: #e64a19;
-  transform: scale(1.05);
+  transform: scale(1.1);
+  box-shadow: 0 5px 15px rgba(238, 9, 121, 0.4);
 }
 
 .quantity-controls span {
-  font-size: 16px;
-  font-weight: bold;
-  width: 24px;
+  font-weight: 600;
+  min-width: 20px;
   text-align: center;
 }
 
-/* Remove Button */
+/* ================= REMOVE BUTTON ================= */
+
 .remove-btn {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  background: #dc3545;
-  color: white;
-  border: none;
+  margin-top: 8px;
   padding: 6px 12px;
-  font-size: 13px;
-  border-radius: 6px;
+  border: none;
+  background: #ff3b3b;
+  color: #fff;
+  border-radius: 8px;
+  font-size: 0.85rem;
   cursor: pointer;
-  transition: background 0.3s, transform 0.3s;
+  transition: 0.3s ease;
 }
 
 .remove-btn:hover {
-  background: #c82333;
-  transform: scale(1.05);
+  background: #d63031;
+  transform: translateY(-2px);
 }
 
-/* Total Price */
-h3 {
-  font-size: 1.5rem;
-  color: #222;
-  margin-top: 30px;
+/* ================= TOTAL ================= */
+
+.cart-container h3 {
+  margin-top: 25px;
+  text-align: right;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: #333;
 }
 
-/* Place Order Button */
+/* ================= CHECKOUT BUTTON ================= */
+
 .place-order-btn {
-  background: linear-gradient(to right, #28a745, #5ec46d);
-  color: white;
-  padding: 14px 30px;
-  font-size: 1.1rem;
+  display: block;
+  width: 100%;
+  margin-top: 25px;
+  padding: 14px;
   border: none;
-  border-radius: 50px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #00b09b, #96c93d);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
-  margin-top: 20px;
-  transition: all 0.3s ease-in-out;
-  box-shadow: 0 6px 18px rgba(40, 167, 69, 0.25);
+  transition: 0.3s ease;
 }
 
 .place-order-btn:hover {
-  background: linear-gradient(to right, #218838, #4bbf5c);
-  transform: scale(1.03);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(0, 176, 155, 0.4);
 }
 
-/* Empty Cart Message */
+/* ================= EMPTY TEXT ================= */
+
 .cart-container p {
-  font-size: 1.1rem;
-  color: #444;
+  text-align: center;
+  color: #777;
+  font-size: 1rem;
 }
 
-/* --- Footer Styles --- */
+/* ================= FOOTER ================= */
+
 .dn {
-  background-color: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(6px);
-  padding: 1.5rem 1rem;
+  background: #111;
+  padding: 25px 20px;
   text-align: center;
-  color: #fff;
-  margin-top: 3rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
 }
 
 .dnp {
-  font-size: 0.95rem;
-  margin-bottom: 10px;
-  color: #f0f0f0;
+  color: #ccc;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
 }
 
 .social-icons {
   display: flex;
   justify-content: center;
-  gap: 1.5rem;
-  margin-top: 0.5rem;
+  gap: 18px;
 }
 
 .social-icons a {
-  color: #fff;
-  font-size: 1.6rem;
-  transition: transform 0.3s ease, color 0.3s ease;
+  color: #ccc;
+  font-size: 1.3rem;
+  transition: 0.3s ease;
 }
 
 .social-icons a:hover {
-  color: #ff4d5b;
+  color: #ff6a00;
   transform: scale(1.2);
 }
 
-/* Responsive Design */
+/* ================= RESPONSIVE ================= */
+
 @media (max-width: 768px) {
+  .cart-container {
+    margin: 30px 15px;
+    padding: 25px;
+  }
+
   .cart-item {
     flex-direction: column;
     align-items: flex-start;
-    padding: 1rem;
   }
 
   .cart-food-image {
@@ -204,20 +229,7 @@ h3 {
     height: 180px;
   }
 
-  .remove-btn {
-    top: 10px;
-    right: 10px;
-    font-size: 12px;
-  }
-
-  .place-order-btn {
-    width: 100%;
-    padding: 14px;
-  }
-
-  .social-icons {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 1rem;
+  .cart-container h3 {
+    text-align: left;
   }
 }

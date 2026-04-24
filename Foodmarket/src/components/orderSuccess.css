@@ -1,38 +1,99 @@
+/* ===============================
+   PAGE CONTAINER
+================================= */
+
 .order-success {
-  max-width: 500px;
-  margin: 60px auto;
-  padding: 30px;
-  background-color: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #2d6cdf, #6a11cb);
+  padding: 20px;
   text-align: center;
   font-family: "Segoe UI", sans-serif;
+  color: #fff;
 }
 
+/* ===============================
+   CARD BOX
+================================= */
+
 .order-success h2 {
-  color: #28a745;
   font-size: 28px;
   margin-bottom: 15px;
+  font-weight: 600;
 }
 
 .order-success p {
   font-size: 16px;
-  margin: 10px 0;
-  color: #333;
+  margin: 8px 0;
+  opacity: 0.95;
 }
+
+/* ===============================
+   STATUS STYLING
+================================= */
+
+.order-success strong {
+  color: #ffd700;
+}
+
+/* Pending Status */
+.order-success p:has(strong:contains("pending")) {
+  color: #fff3cd;
+}
+
+/* ===============================
+   BUTTON STYLING
+================================= */
 
 .order-success button {
   margin-top: 20px;
-  padding: 10px 20px;
-  font-size: 16px;
-  background-color: #007bff;
-  border: none;
-  color: white;
+  padding: 12px 22px;
+  font-size: 15px;
+  font-weight: 600;
   border-radius: 8px;
+  border: none;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  background: #28a745;
+  color: white;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .order-success button:hover {
-  background-color: #0056b3;
+  background: #218838;
+  transform: translateY(-2px);
+}
+
+.order-success button:active {
+  transform: scale(0.98);
+}
+
+/* ===============================
+   SUCCESS MESSAGE
+================================= */
+
+.order-success p:last-of-type {
+  margin-top: 15px;
+  font-weight: 500;
+}
+
+/* ===============================
+   RESPONSIVE
+================================= */
+
+@media (max-width: 600px) {
+  .order-success h2 {
+    font-size: 22px;
+  }
+
+  .order-success p {
+    font-size: 14px;
+  }
+
+  .order-success button {
+    width: 100%;
+  }
 }

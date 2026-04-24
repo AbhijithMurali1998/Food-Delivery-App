@@ -1,66 +1,124 @@
-.ab {
-    background: url("../assets/aboutback.jpg") no-repeat center center/cover;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 20px;
-    color: white;
-    position: relative;
-  }
-  
-  h2 {
-    font-size: 2rem;
-    margin-bottom: 10px;
-  }
-  
-  p {
-    font-size: 1.2rem;
-    max-width: 600px;
-    line-height: 1.5;
-  }
-  
-  .cb {
-    position: absolute;
-    bottom: 1px;
-    left: 50%;
-    transform: translateX(-50%);
-    text-align: center;
-    font-size: 14px;
-    color: white;
-    background: rgba(0, 0, 0, 0.5);
-    padding: 10px;
-    border-radius: 5px;
-    width: 98.9%;
-    min-width: 200px;
-  }
-  .pa{
-    margin-left: 450px;
-  }
-  /* Social Icons */
-.social-icons {
-  display: flex;
-  justify-content: center;
-  gap: 15px;
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ===== GLOBAL RESET ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
 }
 
-.social-icons a {
-  color: white;
-  font-size: 24px;
-  transition: color 0.3s ease-in-out;
+html, body {
+  height: 100%;
+  background: #0f0f0f; /* match dark theme */
+}
+
+/* ===== ROOT FLEX FIX ===== */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================= MAIN SECTION ================= */
+
+.ab {
+  flex: 1;
+  padding: 100px 20px 60px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  /* IMPORTANT: remove justify-content center */
+  
+  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+              url("../assets/aboutback.jpg") center/cover no-repeat;
+
+  text-align: center;
+  color: #fff;
+}
+
+/* ================= HEADING ================= */
+
+.ab h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+}
+
+/* ================= CONTENT CARD ================= */
+
+.ab p {
+  max-width: 900px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 35px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  line-height: 1.8;
+  font-size: 1rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* ================= FOOTER ================= */
+
+.cb {
+  width: 100%;
+  padding: 30px 20px;
+  margin-top: auto; /* pushes footer to bottom */
+
+  background: #111; /* FIXED dark footer */
+  border-top: 1px solid rgba(255,255,255,0.08);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.pa {
+  color: #aaa;
+  margin-bottom: 15px;
+  font-size: 0.9rem;
+}
+
+/* ================= SOCIAL ICONS ================= */
+
+.cb .social-icons {
+  display: flex;
+  gap: 18px;
+}
+
+.cb .social-icons a {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.08);
+
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.1);
-  text-decoration: none;
+
+  color: #fff;
+  font-size: 1.1rem;
+  transition: 0.3s ease;
 }
 
-.social-icons a:hover {
-  color: #ff416c;
-  background: rgba(255, 255, 255, 0.2);
+.cb .social-icons a:hover {
+  background: linear-gradient(135deg, #ff6b6b, #ff9f43);
+  transform: translateY(-4px);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .ab h2 {
+    font-size: 1.8rem;
+  }
+
+  .ab p {
+    padding: 25px;
+    font-size: 0.95rem;
+  }
 }

@@ -1,70 +1,112 @@
-/* Centering the login form */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* ===== FULL PAGE ===== */
+
 .admin-login-container {
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 100vh;
-  background: linear-gradient(to right, #ff416c, #ff4b2b); /* Dark background */
+  background: radial-gradient(circle at top left, #1a1a1a, #0d0d0d);
+  font-family: 'Poppins', sans-serif;
+  padding: 20px;
 }
 
-/* Styling the title */
+/* ===== TITLE ===== */
+
 .admin-login-title {
-  font-size: 24px;
-  margin-bottom: 20px;
-  color: #333; /* Darker color for better visibility */
-  font-weight: bold;
+  color: #ffffff;
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
   text-transform: uppercase;
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
-/* Styling the form */
+/* ===== CARD ===== */
+
 .admin-login-form {
-  background: white;
-  padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0px 4px 10px rgba(240, 2, 2, 0.2);
-  width: 350px;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
+  animation: fadeUp 0.6s ease-in-out;
 }
 
-/* Input fields */
+/* ===== INPUT ===== */
+
 .admin-login-input {
-  padding: 12px;
-  font-size: 16px;
-  border: 1px solid #fb0000;
-  border-radius: 5px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 0.95rem;
   outline: none;
-  width: 100%;
+  transition: 0.3s ease;
 }
 
-/* Focus effect */
+.admin-login-input::placeholder {
+  color: #bbb;
+}
+
 .admin-login-input:focus {
-  border-color: #ff603d;
-  box-shadow: 0 0 5px rgba(255, 0, 0, 0.5);
+  border-color: #ff512f;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 2px rgba(255, 81, 47, 0.4);
 }
 
-/* Login button */
+/* ===== BUTTON ===== */
+
 .admin-login-button {
-  padding: 12px;
-  font-size: 16px;
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 30px;
   border: none;
-  border-radius: 5px;
-  background-color: #ff416c;
-  color: white;
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.3s;
+  transition: 0.3s ease;
 }
 
-/* Button hover effect */
 .admin-login-button:hover {
-  background-color: #f14040;
+  transform: translateY(-3px);
+  box-shadow: 0 18px 35px rgba(221, 36, 118, 0.5);
 }
 
-/* Responsive Design */
-@media (max-width: 400px) {
+/* ===== ANIMATION ===== */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 480px) {
   .admin-login-form {
-    width: 90%;
+    padding: 30px 25px;
+  }
+
+  .admin-login-title {
+    font-size: 1.6rem;
   }
 }

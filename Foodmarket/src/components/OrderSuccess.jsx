@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import "./OrderSuccess.css";
+import "./orderSuccess.css";
 
 const OrderSuccess = () => {
   const { orderId } = useParams();

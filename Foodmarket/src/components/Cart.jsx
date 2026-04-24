@@ -6,7 +6,7 @@ const Cart = ({ cartItems, setCartItems }) => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const savedCart = JSON.parse(localStorage.getItem("cartItems"));
+    const savedCart = JSON.parse(localStorage.getItem("cart"));
     if (savedCart) {
       setCartItems(savedCart);
     }

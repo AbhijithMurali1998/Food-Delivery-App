@@ -36,7 +36,10 @@ router.post("/create-temp-admin", async (req, res) => {
       return res.status(200).json({ message: "Admin already exists" });
 
     const hashedPassword = await bcrypt.hash("admin123", 10);
-    const admin = new Admin({ email: "admin@example.com", password: hashedPassword });
+    const admin = new Admin({
+      email: "admin@example.com",
+      password: hashedPassword,
+    });
     await admin.save();
     res.status(201).json({ message: "Admin created successfully" });
   } catch (err) {
@@ -55,9 +58,13 @@ router.post("/login", async (req, res) => {
     const isMatch = await bcrypt.compare(password, admin.password);
     if (!isMatch) return res.status(401).json({ error: "Invalid credentials" });
 
-    const token = jwt.sign({ id: admin._id, role: "admin" }, process.env.JWT_SECRET, {
-      expiresIn: "1d",
-    });
+    const token = jwt.sign(
+      { id: admin._id, role: "admin" },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "1d",
+      },
+    );
 
     res.json({ token });
   } catch (err) {
@@ -97,7 +104,11 @@ router.put("/orders/:id/:status", async (req, res) => {
       return res.status(400).json({ error: "Invalid status" });
     }
 
-    const updated = await Order.findByIdAndUpdate(id, { status }, { new: true });
+    const updated = await Order.findByIdAndUpdate(
+      id,
+      { status },
+      { new: true },
+    );
     if (!updated) return res.status(404).json({ error: "Order not found" });
 
     res.json(updated);
@@ -113,7 +124,7 @@ router.put("/orders/confirm-received/:id", async (req, res) => {
     const updated = await Order.findByIdAndUpdate(
       req.params.id,
       { status: "delivered" },
-      { new: true }
+      { new: true },
     );
     if (!updated) return res.status(404).json({ error: "Order not found" });
 
@@ -188,4 +199,4 @@ router.delete("/menu/:id", async (req, res) => {
   }
 });
 
-export default router; 
+export default router;

@@ -1,9 +1,9 @@
 import axios from "axios";
 
 const API = axios.create({
-  baseURL: "http://localhost:3001/api", // Backend base URL
+  // ✅ Use env variable so it works in production too
+  baseURL: import.meta.env.VITE_API_URL || "http://localhost:3001/api",
 });
-
 API.interceptors.request.use(
   (req) => {
     // First check for admin token, then user token fallback
