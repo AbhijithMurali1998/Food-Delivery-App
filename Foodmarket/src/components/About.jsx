@@ -7,23 +7,12 @@ const About = () => {
     <div className="ab">
       <h2>About Feastopia</h2>
       <p>
-        At Feastopia, we believe that food is more than just sustenance—it’s an
-        experience, a connection, and a celebration of flavors. Our platform is
-        designed to bring food lovers closer to the best restaurants, home
-        chefs, and culinary artisans. Whether you're craving a gourmet meal, a
-        comforting home-cooked dish, or an exotic delicacy, Feastopia ensures
-        you have access to a world of flavors at your fingertips. With a
-        seamless ordering experience, carefully curated menus, and a commitment
-        to quality, we prioritize taste and convenience. Our platform partners
-        with top-rated restaurants and emerging culinary talents to bring you
-        diverse cuisines, all delivered fresh and fast. From local favorites to
-        international delights, every meal ordered through Feastopia is crafted
-        with care. At the heart of our mission is a love for great food and a
-        dedication to customer satisfaction. Whether you're dining solo,
-        planning a feast with friends, or looking for the perfect meal for a
-        special occasion, Feastopia is your ultimate food destination. Join us
-        in exploring the joy of food—one delicious bite at a time!
+        At Feastopia, we believe food is more than just sustenance—it’s an
+        experience...
       </p>
+      <p>Our platform partners with top-rated restaurants...</p>
+
+      <p>Whether you're dining solo or planning a feast...</p>
 
       <div className="cb">
         <p className="pa">

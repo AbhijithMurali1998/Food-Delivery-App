@@ -1,121 +1,138 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+/* ===== Reset (IMPORTANT FIX) ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-/* ===== FULL PAGE CENTER ===== */
+/* ===== Font ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
 
+body {
+  font-family: "Poppins", sans-serif;
+}
+
+/* ===== Background ===== */
 .login-container {
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
-  align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #1f1f1f, #2c2c2c);
-  padding: 20px;
-  font-family: 'Poppins', sans-serif;
+  align-items: center;
+
+  background: linear-gradient(rgba(2,6,23,0.85), rgba(2,6,23,0.95)),
+              url("../assets/foodm.avif") center/cover no-repeat;
 }
 
-/* ===== LOGIN CARD ===== */
-
+/* ===== Card ===== */
 .login-form {
-  width: 100%;
-  max-width: 400px;
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(15px);
-  padding: 40px 35px;
+  width: 320px;
+  padding: 35px 25px;
   border-radius: 20px;
-  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+
+  background: rgba(30, 41, 59, 0.9);
+  backdrop-filter: blur(10px);
+
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+
   text-align: center;
-  animation: fadeIn 0.6s ease-in-out;
+  color: #e2e8f0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-/* ===== TITLE ===== */
-
+/* ===== Title ===== */
 .login-title {
-  font-size: 2rem;
-  font-weight: 600;
-  margin-bottom: 30px;
-  color: #fff;
-  letter-spacing: 1px;
+  margin-bottom: 25px;
+  font-size: 26px;
+  color: #f8fafc;
 }
 
-/* ===== INPUT FIELDS ===== */
+/* ===== Form ===== */
+.login-form form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
 
+/* ===== Inputs ===== */
 .login-input {
   width: 100%;
-  padding: 14px 15px;
-  margin-bottom: 18px;
-  border-radius: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
   border: none;
   outline: none;
-  font-size: 0.95rem;
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  transition: 0.3s ease;
+
+  background: #e2e8f0;
+  color: #0f172a;
+
+  font-size: 14px;
+  transition: 0.2s;
 }
 
-.login-input::placeholder {
-  color: #ccc;
-}
-
+/* Focus */
 .login-input:focus {
-  background: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 0 0 2px #ff6a00;
+  border: 1px solid #6366f1;
+  box-shadow: 0 0 6px rgba(99,102,241,0.4);
 }
 
-/* ===== BUTTON ===== */
-
+/* ===== Button ===== */
 .login-button {
   width: 100%;
-  padding: 14px;
-  border-radius: 30px;
+  padding: 12px;
+  border-radius: 12px;
   border: none;
-  background: linear-gradient(135deg, #ff6a00, #ee0979);
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 600;
+
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: white;
+
+  font-size: 15px;
   cursor: pointer;
-  transition: 0.3s ease;
-  margin-top: 10px;
+  transition: 0.3s;
 }
 
 .login-button:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 15px 30px rgba(238, 9, 121, 0.4);
+  transform: scale(1.03);
+  box-shadow: 0 6px 20px rgba(99,102,241,0.4);
 }
 
-/* ===== SOCIAL ICONS ===== */
-
+/* ===== Social Icons ===== */
 .social-icons {
-  margin-top: 25px;
+  margin-top: 20px;
   display: flex;
   justify-content: center;
-  gap: 18px;
+  gap: 20px;
 }
 
 .social-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 1.2rem;
-  transition: 0.3s ease;
+  font-size: 22px;
+  color: #cbd5e1;
+  transition: 0.3s;
 }
 
 .social-icon:hover {
-  background: linear-gradient(135deg, #ff6a00, #ee0979);
-  transform: translateY(-4px);
+  transform: scale(1.2);
 }
 
-/* ===== SIGNUP LINK ===== */
+/* Brand hover */
+.social-icon:nth-child(1):hover {
+  color: #ea4335;
+}
 
+.social-icon:nth-child(2):hover {
+  color: #1877f2;
+}
+
+/* ===== Signup Text ===== */
 .admin-link {
-  margin-top: 20px;
+  margin-top: 15px;
+  font-size: 14px;
 }
 
 .sign-link {
-  color: #ff6a00;
+  color: #6366f1;
   text-decoration: none;
   font-weight: 500;
 }
@@ -124,38 +141,20 @@
   text-decoration: underline;
 }
 
-/* ===== FOOT NOTE ===== */
-
+/* ===== Footer ===== */
 .lon {
-  margin-top: 30px;
+  margin-top: 18px;
 }
 
 .lonp {
-  font-size: 0.8rem;
-  color: #aaa;
+  font-size: 12px;
+  color: #94a3b8;
 }
 
-/* ===== ANIMATION ===== */
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* ===== RESPONSIVE ===== */
-
-@media (max-width: 480px) {
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
   .login-form {
-    padding: 30px 25px;
-  }
-
-  .login-title {
-    font-size: 1.6rem;
+    width: 90%;
+    padding: 25px;
   }
 }

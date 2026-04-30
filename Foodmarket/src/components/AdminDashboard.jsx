@@ -24,7 +24,7 @@ const AdminDashboard = () => {
       const data = await res.json();
       setOrders(data);
     } catch (err) {
-      console.error("Error fetching orders:", err);
+      console.error(err);
       setError("Could not load orders.");
     }
   };
@@ -34,11 +34,10 @@ const AdminDashboard = () => {
       const res = await fetch("http://localhost:3001/api/admin/users", {
         headers: authHeader,
       });
-      if (!res.ok) throw new Error("Failed to fetch users");
       const data = await res.json();
       setUsers(data);
     } catch (err) {
-      console.error("Error fetching users:", err);
+      console.error(err);
     }
   };
 
@@ -50,7 +49,7 @@ const AdminDashboard = () => {
       const data = await res.json();
       setMenu(data);
     } catch (err) {
-      console.error("Menu fetch error", err);
+      console.error(err);
     }
   };
 
@@ -63,33 +62,31 @@ const AdminDashboard = () => {
 
       const res = await fetch("http://localhost:3001/api/admin/menu", {
         method: "POST",
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
+        headers: { Authorization: `Bearer ${token}` },
         body: formData,
       });
 
-      if (!res.ok) throw new Error("Add menu item failed");
+      if (!res.ok) throw new Error();
 
       setNewItem({ name: "", price: "", image: null });
       fetchMenu();
     } catch (err) {
-      console.error("Menu item add error", err);
+      console.error(err);
     }
   };
 
   const deleteItemFromMenu = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this item?")) return;
+    if (!window.confirm("Delete this item?")) return;
 
     try {
       const res = await fetch(`http://localhost:3001/api/admin/menu/${id}`, {
         method: "DELETE",
         headers: authHeader,
       });
-      if (!res.ok) throw new Error("Delete failed");
+      if (!res.ok) throw new Error();
       fetchMenu();
     } catch (err) {
-      console.error("Delete menu item error:", err);
+      console.error(err);
     }
   };
 
@@ -97,25 +94,22 @@ const AdminDashboard = () => {
     try {
       const res = await fetch(
         `http://localhost:3001/api/admin/orders/${id}/${status}`,
-        {
-          method: "PUT",
-          headers: authHeader,
-        }
+        { method: "PUT", headers: authHeader }
       );
-      if (!res.ok) throw new Error("Status update failed");
       const updatedOrder = await res.json();
+
       if (status === "accepted") {
-        alert(`✅ User ${updatedOrder.customer.name}'s order accepted.`);
+        alert(`✅ ${updatedOrder.customer.name}'s order accepted`);
       }
+
       fetchOrders();
     } catch (err) {
-      console.error("Error updating status:", err);
+      console.error(err);
     }
   };
 
   const handleLogout = () => {
     localStorage.removeItem("adminToken");
-    alert("🔒 Admin logged out");
     navigate("/admin/login");
   };
 
@@ -129,27 +123,32 @@ const AdminDashboard = () => {
 
   return (
     <div className="admin-dashboard">
+      {/* Header */}
       <div className="admin-header">
         <h2>🛠️ Admin Dashboard</h2>
+
         <div className="admin-menu">
           <button
             className={activeTab === "orders" ? "active" : ""}
             onClick={() => setActiveTab("orders")}
           >
-            📦 Orders
+            Orders
           </button>
+
           <button
             className={activeTab === "users" ? "active" : ""}
             onClick={() => setActiveTab("users")}
           >
-            👥 Users
+            Users
           </button>
+
           <button
             className={activeTab === "menu" ? "active" : ""}
             onClick={() => setActiveTab("menu")}
           >
-            🍽️ Menu
+            Menu
           </button>
+
           <button className="logout-btn" onClick={handleLogout}>
             Logout
           </button>
@@ -158,124 +157,124 @@ const AdminDashboard = () => {
 
       {error && <p className="error">{error}</p>}
 
+      {/* ===== ORDERS ===== */}
       {activeTab === "orders" && (
         <>
-          {orders.length === 0 && !error && <p>No orders yet.</p>}
-          {orders.map((order) => (
-            <div key={order._id} className="order-card">
-              <h3>👤 Customer: {order.customer?.name}</h3>
-              <p><strong>📞 Phone:</strong> {order.customer?.phone}</p>
-              <p><strong>🏠 Address:</strong> {order.customer?.address}</p>
-              <p><strong>📦 Status:</strong> {order.status.toUpperCase()}</p>
-              <p><strong>💰 Total:</strong> ₹{order.total}</p>
-              <div>
-                <strong>🍽️ Items:</strong>
+          {orders.length === 0 ? (
+            <p>No orders yet</p>
+          ) : (
+            orders.map((order) => (
+              <div key={order._id} className="order-card">
+                <h3>{order.customer?.name}</h3>
+                <p>📞 {order.customer?.phone}</p>
+                <p>🏠 {order.customer?.address}</p>
+                <p>Status: {order.status}</p>
+                <p>Total: ₹{order.total}</p>
+
                 <ul>
-                  {order.items.map((item, idx) => (
-                    <li key={idx}>
-                      {item.name} × {item.quantity} = ₹{item.price * item.quantity}
+                  {order.items.map((item, i) => (
+                    <li key={i}>
+                      {item.name} × {item.quantity}
                     </li>
                   ))}
                 </ul>
+
+                {order.status === "pending" && (
+                  <button
+                    className="accept-btn"
+                    onClick={() => updateStatus(order._id, "accepted")}
+                  >
+                    Accept
+                  </button>
+                )}
+
+                {order.status === "delivered" && (
+                  <p className="delivered-msg">Delivered</p>
+                )}
               </div>
-              {order.status === "pending" && (
-                <button
-                  className="accept-btn"
-                  onClick={() => updateStatus(order._id, "accepted")}
-                >
-                  ✅ Accept
-                </button>
-              )}
-              {order.status === "accepted" && (
-                <p className="info-msg">Waiting for user to confirm delivery...</p>
-              )}
-              {order.status === "delivered" && (
-                <p className="delivered-msg">✅ Delivered</p>
-              )}
-            </div>
-          ))}
+            ))
+          )}
         </>
       )}
 
+      {/* ===== USERS (CARD UI) ===== */}
       {activeTab === "users" && (
-        <div className="user-list">
-          <h2>👥 Registered Users</h2>
-          {users.length === 0 ? (
-            <p>No users registered.</p>
-          ) : (
-            <table>
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Email</th>
-                </tr>
-              </thead>
-              <tbody>
-                {users.map((user) => (
-                  <tr key={user._id}>
-                    <td>{user.name}</td>
-                    <td>{user.email}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          )}
+        <div className="users-grid">
+          {users.map((user) => (
+            <div key={user._id} className="user-card">
+              <div className="user-avatar">
+                {user.name?.charAt(0).toUpperCase()}
+              </div>
+
+              <div>
+                <h3>{user.name}</h3>
+                <p>{user.email}</p>
+              </div>
+            </div>
+          ))}
         </div>
       )}
 
+      {/* ===== MENU (CARD UI) ===== */}
       {activeTab === "menu" && (
         <div className="menu-section">
-          <h2>🍽️ Manage Menu</h2>
+          <h2>Manage Menu</h2>
+
           <div className="menu-form">
             <input
               type="text"
               placeholder="Item name"
               value={newItem.name}
-              onChange={(e) => setNewItem({ ...newItem, name: e.target.value })}
+              onChange={(e) =>
+                setNewItem({ ...newItem, name: e.target.value })
+              }
             />
+
             <input
               type="number"
               placeholder="Price"
               value={newItem.price}
-              onChange={(e) => setNewItem({ ...newItem, price: e.target.value })}
+              onChange={(e) =>
+                setNewItem({ ...newItem, price: e.target.value })
+              }
             />
+
             <input
               type="file"
-              accept="image/*"
               onChange={(e) =>
                 setNewItem({ ...newItem, image: e.target.files[0] })
               }
             />
+
             <button onClick={addItemToMenu}>Add</button>
           </div>
-          <ul className="menu-list">
+
+          <div className="menu-grid">
             {menu.map((item) => (
-              <li key={item._id} style={{ display: "flex", alignItems: "center", marginBottom: "10px" }}>
-                {item.image && (
-                  <img
-                    src={
-                      item.image.startsWith("http")
-                        ? item.image
-                        : `http://localhost:3001/uploads/${item.image}`
-                    }
-                    alt={item.name}
-                    style={{ width: "50px", height: "50px", objectFit: "cover", borderRadius: "6px", marginRight: "10px" }}
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src = "https://via.placeholder.com/50";
-                    }}
-                  />
-                )}
-                {item.name} - ₹{item.price}
+              <div key={item._id} className="food-card">
+                <img
+                  src={
+                    item.image.startsWith("http")
+                      ? item.image
+                      : `http://localhost:3001/uploads/${item.image}`
+                  }
+                  alt={item.name}
+                />
+
+                <div className="food-info">
+                  <h3>{item.name}</h3>
+                  <p>₹{item.price}</p>
+                </div>
+
                 <button
+                  className="delete-btn"
                   onClick={() => deleteItemFromMenu(item._id)}
-                  style={{ marginLeft: "10px", color: "red" }}
                 >
-                  🗑️ Delete
+                  🗑️
                 </button>
-              </li>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       )}
     </div>

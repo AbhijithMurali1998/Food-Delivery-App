@@ -1,124 +1,108 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
 
-/* ===== GLOBAL RESET ===== */
-* {
+/* ===== Base ===== */
+body {
   margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
 }
 
-html, body {
-  height: 100%;
-  background: #0f0f0f; /* match dark theme */
-}
-
-/* ===== ROOT FLEX FIX ===== */
-#root {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-/* ================= MAIN SECTION ================= */
-
+/* ===== Main Section ===== */
 .ab {
-  flex: 1;
-  padding: 100px 20px 60px;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
-  /* IMPORTANT: remove justify-content center */
-  
-  background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+  min-height: 100vh;
+  background: linear-gradient(rgba(2,6,23,0.85), rgba(2,6,23,0.95)),
               url("../assets/aboutback.jpg") center/cover no-repeat;
 
-  text-align: center;
-  color: #fff;
-}
-
-/* ================= HEADING ================= */
-
-.ab h2 {
-  font-size: 2.5rem;
-  font-weight: 700;
-  margin-bottom: 30px;
-  letter-spacing: 1px;
-}
-
-/* ================= CONTENT CARD ================= */
-
-.ab p {
-  max-width: 900px;
-  background: rgba(255, 255, 255, 0.08);
-  padding: 35px;
-  border-radius: 20px;
-  backdrop-filter: blur(10px);
-  line-height: 1.8;
-  font-size: 1rem;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
-}
-
-/* ================= FOOTER ================= */
-
-.cb {
-  width: 100%;
-  padding: 30px 20px;
-  margin-top: auto; /* pushes footer to bottom */
-
-  background: #111; /* FIXED dark footer */
-  border-top: 1px solid rgba(255,255,255,0.08);
-
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;   /* ✅ CENTER EVERYTHING */
+  padding: 40px 20px;
+  color: #e2e8f0;
+}
+
+/* ===== Title ===== */
+.ab h2 {
+  font-size: 36px;
+  margin-bottom: 25px;
+  color: #f8fafc;
+}
+
+/* ===== Content Wrapper ===== */
+.ab p {
+  max-width: 650px;
+  width: 100%;
+  background: rgba(30, 41, 59, 0.75);
+  padding: 16px 20px;
+  border-radius: 12px;
+  margin: 10px 0;
   text-align: center;
+  line-height: 1.6;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+  transition: 0.3s;
 }
 
+/* Hover */
+.ab p:hover {
+  transform: translateY(-3px);
+}
+
+/* ===== Footer Section ===== */
+.cb {
+  width: 100%;
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px 0;
+}
+
+/* Footer Box */
 .pa {
-  color: #aaa;
-  margin-bottom: 15px;
-  font-size: 0.9rem;
+  display: inline-block;
+  background: #1e293b;
+  padding: 15px 30px;
+  border-radius: 12px;
+  color: #94a3b8;
+  font-size: 14px;
+  margin-bottom: 10px;
 }
 
-/* ================= SOCIAL ICONS ================= */
-
-.cb .social-icons {
-  display: flex;
-  gap: 18px;
+/* ===== Social Icons ===== */
+.social-icons {
+  margin-top: 10px;
 }
 
-.cb .social-icons a {
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.08);
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  color: #fff;
-  font-size: 1.1rem;
-  transition: 0.3s ease;
+.social-icons a {
+  margin: 0 10px;
+  font-size: 18px;
+  color: #94a3b8;
+  transition: 0.3s;
 }
 
-.cb .social-icons a:hover {
-  background: linear-gradient(135deg, #ff6b6b, #ff9f43);
-  transform: translateY(-4px);
+.social-icons a:hover {
+  transform: scale(1.2);
 }
 
-/* ================= RESPONSIVE ================= */
+/* Brand Colors */
+.social-icons a:nth-child(1):hover {
+  color: #e1306c;
+}
 
+.social-icons a:nth-child(2):hover {
+  color: #25d366;
+}
+
+.social-icons a:nth-child(3):hover {
+  color: #ffffff;
+}
+
+/* ===== Responsive ===== */
 @media (max-width: 768px) {
   .ab h2 {
-    font-size: 1.8rem;
+    font-size: 28px;
   }
 
   .ab p {
-    padding: 25px;
-    font-size: 0.95rem;
+    font-size: 14px;
+    padding: 14px;
   }
 }

@@ -1,213 +1,159 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+/* ===== Font ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap');
 
-/* ===== RESET ===== */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Poppins', sans-serif;
-}
-
-/* ===== BODY ===== */
-html, body {
-  height: 100%;
-}
-
+/* ===== Base ===== */
 body {
-  background: #f4f6f9;
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
 }
 
-/* ROOT FLEX FIX */
-#root {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-/* ================= MAIN CONTAINER ================= */
-
+/* ===== Container ===== */
 .list-container {
-  flex: 1;
-  width: 100%;
-  max-width: 1200px;
-  margin: 60px auto;
-  padding: 0 20px;
+  padding: 30px;
 }
 
-/* ================= TITLE ================= */
-
+/* Title */
 .section-title {
   text-align: center;
-  font-size: 2rem;
+  margin-bottom: 25px;
+  font-size: 26px;
   font-weight: 600;
-  margin-bottom: 40px;
-  color: #333;
-  letter-spacing: 1px;
+  color: #f8fafc;
 }
 
-/* ================= GRID ================= */
-
+/* ===== GRID (instead of list) ===== */
 .food-list {
-  list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 25px;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 20px;
+  padding: 0;
+  list-style: none;
 }
 
-/* ================= CARD ================= */
-
+/* ===== FOOD CARD ===== */
 .food-item {
-  background: #fff;
-  border-radius: 18px;
-  padding: 18px;
-  text-align: center;
-
+  background: #1e293b;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+  transition: 0.3s;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-
-  height: 100%; /* ✅ Equal height cards */
-
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s ease;
 }
 
 .food-item:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+  transform: translateY(-6px) scale(1.02);
 }
 
-/* ================= IMAGE ================= */
-
+/* Image */
 .food-image {
   width: 100%;
-  height: 170px;
+  height: 150px;
   object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 12px;
 }
 
-/* ================= DETAILS ================= */
-
+/* Details */
 .food-details {
-  margin-bottom: 12px;
-  color: #333;
-  font-size: 0.95rem;
+  padding: 12px;
+  font-size: 15px;
+  color: #e2e8f0;
 }
 
 .food-details strong {
   display: block;
-  font-size: 1.1rem;
-  margin-bottom: 5px;
+  font-size: 16px;
+  margin-bottom: 4px;
 }
 
-/* ================= BUTTON ================= */
-
+/* ===== Button ===== */
 .order-button {
-  margin-top: auto;
+  margin: 10px;
   padding: 10px;
+  border-radius: 10px;
   border: none;
-  border-radius: 25px;
-
-  background: linear-gradient(135deg, #ff6a00, #ee0979);
-  color: #fff;
-  font-weight: 500;
-
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  color: white;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: 0.3s;
+  font-weight: 500;
 }
 
 .order-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 20px rgba(238, 9, 121, 0.4);
+  transform: scale(1.05);
+  box-shadow: 0 6px 15px rgba(99,102,241,0.4);
 }
 
-/* ================= LOADING + ERROR ================= */
-
-.list-container p {
-  text-align: center;
-  color: #777;
-}
-
+/* ===== Error ===== */
 .error-message {
-  color: #d63031;
-  font-weight: 500;
+  text-align: center;
+  color: #f87171;
 }
 
-/* ================= TOAST ================= */
-
+/* ===== Toast ===== */
 .toast-notification {
   position: fixed;
-  bottom: 25px;
-  right: 25px;
-  background: linear-gradient(135deg, #ff6a00, #ee0979);
-  color: #fff;
-  padding: 12px 20px;
+  top: 20px;
+  right: 20px;
+  background: #22c55e;
+  color: white;
+  padding: 12px 18px;
   border-radius: 10px;
-  font-size: 0.9rem;
-  z-index: 9999;
-  animation: slideIn 0.3s ease;
-  box-shadow: 0 6px 20px rgba(238, 9, 121, 0.4);
+  box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+  animation: slideIn 0.4s ease;
+  z-index: 999;
 }
 
 @keyframes slideIn {
-  from { transform: translateX(80px); opacity: 0; }
-  to   { transform: translateX(0); opacity: 1; }
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
 }
 
-/* ================= FOOTER ================= */
-
+/* ===== Footer ===== */
 .ln {
-  width: 100%;
-  max-width: 1200px;   /* same as container */
-  margin: 0 auto;      /* center it */
-  background: #111;
-  padding: 20px;
+  margin-top: 40px;
+  background: #020617;
   text-align: center;
-  margin-top: auto;
-  border-radius: 12px 12px 0 0; /* optional nice look */
+  padding: 20px;
 }
 
 .lnp {
-  color: #ccc;
-  margin-bottom: 10px;
-  font-size: 0.9rem;
+  margin: 0;
+  color: #94a3b8;
+  font-size: 14px;
 }
 
+/* Social Icons */
 .social-icons {
-  display: flex;
-  justify-content: center;
-  gap: 18px;
+  margin-top: 10px;
 }
 
 .social-icons a {
-  color: #ccc;
-  font-size: 1.3rem;
-  transition: 0.3s ease;
+  margin: 0 10px;
+  font-size: 18px;
+  color: #94a3b8;
+  transition: 0.3s;
 }
 
 .social-icons a:hover {
-  color: #ff6a00;
+  color: #6366f1;
   transform: scale(1.2);
 }
 
-/* ================= RESPONSIVE ================= */
-
+/* ===== Responsive ===== */
 @media (max-width: 768px) {
   .list-container {
-    margin: 40px auto;
-    padding: 0 15px;
+    padding: 20px;
   }
 
   .section-title {
-    font-size: 1.6rem;
-  }
-
-  .food-list {
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  }
-
-  .food-image {
-    height: 150px;
+    font-size: 22px;
   }
 }

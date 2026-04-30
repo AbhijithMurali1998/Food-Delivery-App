@@ -10,7 +10,7 @@ const Cart = ({ cartItems, setCartItems }) => {
     if (savedCart) {
       setCartItems(savedCart);
     }
-  }, []);
+  }, [setCartItems]);
 
   useEffect(() => {
     localStorage.setItem("cartItems", JSON.stringify(cartItems));
@@ -54,82 +54,81 @@ const Cart = ({ cartItems, setCartItems }) => {
   };
 
   return (
-    <>
-    <div className="cart-container">
-      <h2>🛒 Cart</h2>
-      {cartItems.length === 0 ? (
-        <p>Cart is empty.</p>
-      ) : (
-        <>
-          <ul className="cart-list">
-            {cartItems.map((item, index) => (
-              <li key={index} className="cart-item">
-                <img
-                  src={getImageUrl(item.image)}
-                  alt={item.name}
-                  className="cart-food-image"
-                  onError={(e) => {
-                    e.target.onerror = null;
-                    e.target.src = "https://via.placeholder.com/100";
-                  }}
-                />
-                <div className="cart-details">
-                  <strong>{item.name}</strong> - ₹{item.price * item.quantity}
-                  <div className="quantity-controls">
-                    <button onClick={() => decreaseQuantity(index)}>-</button>
-                    <span>{item.quantity}</span>
-                    <button onClick={() => increaseQuantity(index)}>+</button>
+    <div className="cart-page"> {/* ✅ MAIN WRAPPER */}
+
+      {/* ===== CART CONTENT ===== */}
+      <div className="cart-container">
+        <h2>🛒 Cart</h2>
+
+        {cartItems.length === 0 ? (
+          <p>Cart is empty.</p>
+        ) : (
+          <>
+            <ul className="cart-list">
+              {cartItems.map((item, index) => (
+                <li key={index} className="cart-item">
+                  <img
+                    src={getImageUrl(item.image)}
+                    alt={item.name}
+                    className="cart-food-image"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = "https://via.placeholder.com/100";
+                    }}
+                  />
+
+                  <div className="cart-details">
+                    <strong>{item.name}</strong> - ₹{item.price * item.quantity}
+
+                    <div className="quantity-controls">
+                      <button onClick={() => decreaseQuantity(index)}>-</button>
+                      <span>{item.quantity}</span>
+                      <button onClick={() => increaseQuantity(index)}>+</button>
+                    </div>
+
+                    <button
+                      className="remove-btn"
+                      onClick={() => handleRemoveItem(index)}
+                    >
+                      ❌ Remove
+                    </button>
                   </div>
-                  <button
-                    className="remove-btn"
-                    onClick={() => handleRemoveItem(index)}
-                  >
-                    ❌ Remove
-                  </button>
-                </div>
-              </li>
-            ))}
-          </ul>
+                </li>
+              ))}
+            </ul>
 
-          <h3>Total: ₹{totalPrice}</h3>
+            <h3>Total: ₹{totalPrice}</h3>
 
-          <button className="place-order-btn" onClick={handlePlaceOrder}>
-            Proceed to Checkout
-          </button>
-        </>
-      )}
-    </div>
-     <div className="dn">
+            <button
+              className="place-order-btn"
+              onClick={handlePlaceOrder}
+            >
+              Proceed to Checkout
+            </button>
+          </>
+        )}
+      </div>
+
+      {/* ===== FOOTER ===== */}
+      <div className="dn">
         <p className="dnp">
           © {new Date().getFullYear()} Feastopia. All rights reserved.
         </p>
 
-        {/* Social Media Icons */}
         <div className="social-icons">
-          <a
-            href="https://www.instagram.com"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">
             <i className="fab fa-instagram"></i>
           </a>
-          <a
-            href="https://wa.me/yourwhatsappnumber"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href="https://wa.me/yourwhatsappnumber" target="_blank" rel="noopener noreferrer">
             <i className="fab fa-whatsapp"></i>
           </a>
-          <a
-            href="https://www.threads.net"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <a href="https://www.threads.net" target="_blank" rel="noopener noreferrer">
             <i className="fab fa-threads"></i>
           </a>
         </div>
       </div>
-      </>
+
+    </div>
   );
 };
 
