@@ -1,99 +1,476 @@
-/* ===============================
-   PAGE CONTAINER
-================================= */
+/* =========================================
+   FEASTOPIA ORDER SUCCESS
+   Modern • Clean • Responsive
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", "Segoe UI", Arial, sans-serif;
+  background: #f5f6f8;
+  color: #222;
+}
+
+/* =========================================
+   MAIN CONTAINER
+========================================= */
 
 .order-success {
-  min-height: 100vh;
+  position: relative;
+
+  width: min(650px, 92%);
+
+  min-height: 420px;
+
+  margin: 80px auto;
+
+  padding: 50px 40px;
+
   display: flex;
+
   flex-direction: column;
-  justify-content: center;
+
   align-items: center;
-  background: linear-gradient(135deg, #2d6cdf, #6a11cb);
-  padding: 20px;
+
+  justify-content: center;
+
   text-align: center;
-  font-family: "Segoe UI", sans-serif;
-  color: #fff;
+
+  background: rgba(255, 255, 255, 0.97);
+
+  border: 1px solid #eeeeee;
+
+  border-radius: 25px;
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.08);
+
+  overflow: hidden;
+
+  animation: cardAppear 0.6s ease;
 }
 
-/* ===============================
-   CARD BOX
-================================= */
+/* Top red accent */
+
+.order-success::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+
+  left: 0;
+
+  width: 100%;
+
+  height: 5px;
+
+  background: #e53935;
+}
+
+/* =========================================
+   SUCCESS ICON AREA
+========================================= */
+
+.order-success::after {
+  content: "✓";
+
+  width: 80px;
+
+  height: 80px;
+
+  margin-bottom: 22px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #eaf7ee;
+
+  color: #2e9d50;
+
+  font-size: 42px;
+
+  font-weight: 800;
+
+  box-shadow:
+    0 10px 30px rgba(46, 157, 80, 0.15);
+
+  animation: successPop 0.7s ease;
+}
+
+/* =========================================
+   TITLE
+========================================= */
 
 .order-success h2 {
-  font-size: 28px;
-  margin-bottom: 15px;
-  font-weight: 600;
+  margin-bottom: 22px;
+
+  color: #222;
+
+  font-size: clamp(1.7rem, 5vw, 2.3rem);
+
+  font-weight: 800;
+
+  line-height: 1.25;
+
+  letter-spacing: -0.5px;
 }
+
+/* =========================================
+   TEXT
+========================================= */
 
 .order-success p {
-  font-size: 16px;
-  margin: 8px 0;
-  opacity: 0.95;
-}
+  margin: 7px 0;
 
-/* ===============================
-   STATUS STYLING
-================================= */
+  color: #666;
+
+  font-size: 0.95rem;
+
+  line-height: 1.6;
+}
 
 .order-success strong {
-  color: #ffd700;
+  color: #222;
+
+  font-weight: 700;
 }
 
-/* Pending Status */
-.order-success p:has(strong:contains("pending")) {
-  color: #fff3cd;
+/* =========================================
+   ORDER ID
+========================================= */
+
+.order-success p:first-of-type {
+  margin-top: 5px;
+
+  padding: 11px 18px;
+
+  background: #f7f7f7;
+
+  border: 1px solid #eeeeee;
+
+  border-radius: 10px;
+
+  color: #555;
+
+  font-size: 0.88rem;
 }
 
-/* ===============================
-   BUTTON STYLING
-================================= */
+.order-success p:first-of-type strong {
+  color: #e53935;
 
-.order-success button {
-  margin-top: 20px;
-  padding: 12px 22px;
-  font-size: 15px;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   CURRENT STATUS
+========================================= */
+
+.order-success p:nth-of-type(2) {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 7px;
+
+  margin-top: 15px;
+
+  padding: 9px 16px;
+
+  border-radius: 20px;
+
+  background: #fff5f5;
+
+  color: #777;
+
+  font-size: 0.85rem;
+
   font-weight: 600;
-  border-radius: 8px;
-  border: none;
-  cursor: pointer;
-  background: #28a745;
-  color: white;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
-.order-success button:hover {
-  background: #218838;
-  transform: translateY(-2px);
+.order-success p:nth-of-type(2) strong {
+  color: #e53935;
+
+  text-transform: capitalize;
 }
 
-.order-success button:active {
-  transform: scale(0.98);
-}
-
-/* ===============================
-   SUCCESS MESSAGE
-================================= */
+/* =========================================
+   PENDING MESSAGE
+========================================= */
 
 .order-success p:last-of-type {
-  margin-top: 15px;
+  margin-top: 22px;
+
+  color: #777;
+
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   ACCEPTED MESSAGE
+========================================= */
+
+.order-success p:nth-of-type(3) {
+  margin-top: 25px;
+
+  color: #555;
+
   font-weight: 500;
 }
 
-/* ===============================
-   RESPONSIVE
-================================= */
+/* =========================================
+   RECEIVED FOOD BUTTON
+========================================= */
+
+.order-success button {
+  min-width: 230px;
+
+  min-height: 50px;
+
+  margin-top: 15px;
+
+  padding: 0 25px;
+
+  border: none;
+
+  border-radius: 11px;
+
+  background: #e53935;
+
+  color: #ffffff;
+
+  font-family: inherit;
+
+  font-size: 0.92rem;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 9px 25px rgba(229, 57, 53, 0.25);
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.order-success button:hover {
+  background: #c62828;
+
+  transform: translateY(-3px);
+
+  box-shadow:
+    0 13px 30px rgba(229, 57, 53, 0.3);
+}
+
+.order-success button:active {
+  transform: translateY(0);
+}
+
+/* =========================================
+   STATUS ANIMATION
+========================================= */
+
+.order-success p:nth-of-type(2)::before {
+  content: "";
+
+  width: 8px;
+
+  height: 8px;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  background: #e53935;
+
+  animation: pulse 1.5s infinite;
+}
+
+/* =========================================
+   CARD ANIMATION
+========================================= */
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+@keyframes successPop {
+  0% {
+    opacity: 0;
+
+    transform: scale(0.5);
+  }
+
+  70% {
+    transform: scale(1.08);
+  }
+
+  100% {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.35);
+  }
+
+  70% {
+    box-shadow: 0 0 0 8px rgba(229, 57, 53, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(229, 57, 53, 0);
+  }
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 768px) {
+  .order-success {
+    margin: 55px auto;
+
+    padding: 42px 30px;
+
+    min-height: 400px;
+  }
+
+  .order-success::after {
+    width: 72px;
+
+    height: 72px;
+
+    font-size: 38px;
+  }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
 
 @media (max-width: 600px) {
+  .order-success {
+    width: 92%;
+
+    min-height: 400px;
+
+    margin: 35px auto;
+
+    padding: 38px 20px;
+
+    border-radius: 20px;
+  }
+
+  .order-success::after {
+    width: 68px;
+
+    height: 68px;
+
+    margin-bottom: 18px;
+
+    font-size: 34px;
+  }
+
   .order-success h2 {
-    font-size: 22px;
+    font-size: 1.65rem;
+
+    margin-bottom: 18px;
   }
 
   .order-success p {
-    font-size: 14px;
+    font-size: 0.86rem;
+  }
+
+  .order-success p:first-of-type {
+    max-width: 100%;
+
+    word-break: break-all;
+
+    font-size: 0.8rem;
   }
 
   .order-success button {
     width: 100%;
+
+    max-width: 300px;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .order-success {
+    width: 94%;
+
+    padding: 32px 16px;
+  }
+
+  .order-success h2 {
+    font-size: 1.45rem;
+  }
+
+  .order-success::after {
+    width: 62px;
+
+    height: 62px;
+
+    font-size: 31px;
+  }
+
+  .order-success button {
+    font-size: 0.85rem;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+.order-success button:focus-visible {
+  outline: 2px solid #e53935;
+
+  outline-offset: 4px;
+}
+
+/* =========================================
+   REDUCE MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    animation-duration: 0.01ms !important;
+
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
   }
 }
