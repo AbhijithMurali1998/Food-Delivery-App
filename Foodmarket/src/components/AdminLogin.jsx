@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./adminlogin.css";
+import "../css/adminlogin.css";
 
 const AdminLogin = ({ setIsAuthenticated, setUserRole }) => {
   const [email, setEmail] = useState("");

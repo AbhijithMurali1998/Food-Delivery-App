@@ -1,0 +1,14 @@
+/* Shared colours and fonts for every page */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap");
+:root { color-scheme: dark; --neon: #00d4ff; --card: #101018; --leaf: #000000; --chili: #e50930; --turmeric: #00d4ff; --paper: #07070b; --ink: #f2f4ff; --line: #23303f; --radius: 22px; --shadow: 0 0 28px rgba(0,212,255,.16); --head: "Bricolage Grotesque", sans-serif; --body: "DM Sans", system-ui, sans-serif; }
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); }
+h1, h2, h3 { font-family: var(--head); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid var(--turmeric); outline-offset: 2px; }
+button { transition: transform .2s, filter .2s; }
+button:active { transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+h1, h2, h3 { text-shadow: 0 0 18px rgba(0,212,255,.45); }
+input, select, textarea { background: #07070b; color: var(--ink); }
+input:focus, select:focus { border-color: var(--neon) !important; box-shadow: 0 0 14px rgba(0,212,255,.5); }
+a { color: var(--neon); }

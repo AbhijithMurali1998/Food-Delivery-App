@@ -1,0 +1,14 @@
+.checkout-container { width: min(640px, 92%); margin: 40px auto; padding: clamp(20px, 5vw, 40px); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.checkout-container input, .checkout-container select { width: 100%; margin-bottom: 12px; padding: 12px 14px; border: 1px solid #aab5ab; border-radius: 10px; font: inherit; }
+.checkout-container button { padding: 12px 24px; border: 0; border-radius: 99px; background: var(--chili); color: #fff; font: 700 1rem var(--body); cursor: pointer; }
+.checkout-container button:hover { filter: brightness(1.12); }
+.qr-code-container { text-align: center; }
+.qr-code, .qr-code-container img { max-width: 100%; height: auto; }
+/* Footer */
+.dn { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; margin-top: 48px; padding: 28px 6%; background: var(--leaf); color: #fff; }
+.dn p { margin: 0; color: #fff; }
+.dn a { color: #fff; font-size: 1.2rem; }
+.dn .social-icons { display: flex; gap: 18px; margin: 0; }
+
+.checkout-container h2 { display: grid; place-items: center; min-height: 260px; margin: 0 0 36px; padding: 40px 20px; border-radius: 28px; color: #fff; font-size: clamp(2rem, 6vw, 3.5rem); text-align: center; background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.7)), url("../assets/backg.jpg") center / cover; }
+.checkout-container button { width: 100%; margin-top: 8px; }

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./admindash.css";
+import "../css/admindash.css";
 
 const AdminDashboard = () => {
   const [orders, setOrders] = useState([]);

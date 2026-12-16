@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useNavigate } from "react-router-dom";
-import "./nav.css";
+import "../css/nav.css"; // ✅ Make sure this path is correct
 
 const Nav = ({ cartCount = 0 }) => {
   const navigate = useNavigate();

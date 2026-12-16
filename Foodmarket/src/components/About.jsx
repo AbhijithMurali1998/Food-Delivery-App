@@ -1,5 +1,5 @@
 import React from "react";
-import "./about.css";
+import "../css/about.css";
 import ab from "../assets/aboutback.jpg";
 
 const About = () => {

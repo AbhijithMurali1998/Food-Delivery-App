@@ -1,0 +1,14 @@
+.navbar { position: sticky; top: 0; z-index: 100; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 5%; background: var(--leaf); }
+.nav-brand a { color: var(--turmeric); font: 800 1.6rem var(--head); text-decoration: none; }
+.nav-links { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.nav-links a, .nav-links button { display: inline-block; padding: 8px 14px; border: 0; border-radius: 99px; background: none; color: #fff; font: 500 .95rem var(--body); text-decoration: none; cursor: pointer; }
+.nav-links a:hover, .nav-links button:hover { background: rgba(255,255,255,.14); }
+.cart-badge { margin-left: 6px; padding: 1px 7px; border-radius: 99px; background: var(--turmeric); color: #000; font-size: .75rem; }
+@media (max-width: 600px) { .navbar, .nav-links { justify-content: center; } }
+
+.navbar { min-height: 70px; background: rgba(10,10,15,.92); backdrop-filter: blur(14px); box-shadow: 0 4px 24px rgba(0,0,0,.08); }
+.nav-brand a { color: var(--chili); font-size: 1.8rem; }
+.nav-links a, .nav-links button { color: var(--ink); font-weight: 700; }
+.nav-links a:hover, .nav-links button:hover { background: rgba(0,212,255,.14); color: var(--chili); }
+.navbar { border-bottom: 2px solid var(--neon); box-shadow: 0 0 22px rgba(0,212,255,.45); }
+.nav-brand a { text-shadow: 0 0 16px rgba(229,9,48,.8); }

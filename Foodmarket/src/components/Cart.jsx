@@ -1,6 +1,6 @@
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import "./cart.css";
+import "../css/cart.css";
 
 const Cart = ({ cartItems, setCartItems }) => {
   const navigate = useNavigate();

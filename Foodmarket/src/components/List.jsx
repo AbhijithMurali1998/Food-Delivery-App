@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import API from "../api";
-import "./list.css"; // Import the CSS file
+import "../css/list.css"; // Import the CSS file
 
 const List = ({ onAddToCart }) => {
   const [foods, setFoods] = useState([]);

@@ -1,0 +1,21 @@
+.admin-dashboard { width: min(1180px, 94%); margin: 24px auto; }
+.admin-header, .admin-menu { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 20px; }
+.admin-menu { justify-content: flex-start; }
+.admin-menu button { padding: 10px 18px; border: 1px solid var(--line); border-radius: 99px; background: var(--card); cursor: pointer; }
+.admin-menu button.active { background: var(--leaf); color: #fff; }
+.menu-form { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.menu-form input { flex: 1 1 200px; padding: 12px; border: 1px solid #aab5ab; border-radius: 10px; }
+.menu-grid, .users-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr)); gap: 22px; padding: 0; list-style: none; }
+.admin-dashboard .food-card, .admin-dashboard .user-card, .admin-dashboard .order-card { padding: 18px; margin-bottom: 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.food-card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; }
+.user-avatar { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--turmeric); }
+.menu-form button, .accept-btn { padding: 12px 24px; border: 0; border-radius: 99px; background: var(--chili); color: #fff; font: 700 1rem var(--body); cursor: pointer; }
+.menu-form button:hover, .accept-btn:hover { filter: brightness(1.12); }
+.delete-btn, .logout-btn { padding: 8px 16px; border: 1px solid var(--chili); border-radius: 99px; background: var(--card); color: var(--chili); cursor: pointer; }
+.delivered-msg { color: var(--neon); font-weight: 700; }
+.admin-dashboard .error { color: var(--chili); }
+
+.admin-header { padding: 20px 28px; border-radius: var(--radius); background: var(--card); color: #fff; }
+.admin-menu { padding: 8px; border-radius: 99px; background: var(--card); box-shadow: var(--shadow); }
+.admin-menu button.active { background: var(--chili); border-color: var(--chili); }
+@media (max-width: 600px) { .admin-menu { border-radius: 18px; } }

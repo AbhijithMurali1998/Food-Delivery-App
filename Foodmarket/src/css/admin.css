@@ -1,0 +1,8 @@
+.admin-orders { width: min(900px, 92%); margin: 32px auto; }
+.admin-orders .order-card { margin-bottom: 16px; padding: 20px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.admin-orders button { padding: 12px 24px; border: 0; border-radius: 99px; background: var(--chili); color: #fff; font: 700 1rem var(--body); cursor: pointer; }
+.admin-orders button:hover { filter: brightness(1.12); }
+.admin-orders button { margin: 4px; }
+
+.admin-orders > h2 { font-size: 2.4rem; }
+.admin-orders .order-card { border-left: 6px solid var(--chili); }

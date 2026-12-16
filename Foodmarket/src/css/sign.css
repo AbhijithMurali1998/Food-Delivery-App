@@ -1,0 +1,12 @@
+.signup-container { width: min(440px, 92%); margin: 40px auto; padding: clamp(20px, 5vw, 40px); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.signup-title { text-align: center; color: var(--neon); }
+.signup-form input, .signup-form select { width: 100%; margin-bottom: 12px; padding: 12px 14px; border: 1px solid #aab5ab; border-radius: 10px; font: inherit; }
+.signup-button { padding: 12px 24px; border: 0; border-radius: 99px; background: var(--chili); color: #fff; font: 700 1rem var(--body); cursor: pointer; }
+.signup-button:hover { filter: brightness(1.12); }
+.signup-button { width: 100%; }
+.signup-container .error-message { color: var(--chili); }
+
+/* Photo background behind the card */
+body:has(.signup-container) { background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.75)), url("../assets/rest.jpg") center / cover fixed; }
+.signup-container { border: 0; border-radius: 28px; background: rgba(10,10,15,.92); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+.signup-container h2 { margin-top: 0; font-size: 2rem; color: var(--ink); }

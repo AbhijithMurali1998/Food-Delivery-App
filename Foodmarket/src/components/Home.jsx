@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "./home.css";
+// import "./home.css";
+import "../css/home.css";
 import image from "../assets/foodm.avif";
 import rest from "../assets/rest.jpg";
 import rest1 from "../assets/rest1.jpg";

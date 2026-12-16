@@ -1,0 +1,8 @@
+.ab { min-height: calc(100vh - 70px); padding-top: 48px; text-align: center; color: #fff; background: linear-gradient(rgba(0,0,0,.75), rgba(0,0,0,.75)), url("../assets/aboutback.jpg") center / cover; }
+.ab h2 { font-size: clamp(2rem, 6vw, 3.4rem); }
+.ab > p { max-width: 65ch; margin: 16px auto; padding: 0 20px; line-height: 1.7; }
+/* Footer */
+.cb { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; margin-top: 48px; padding: 28px 6%; background: var(--leaf); color: #fff; }
+.cb p { margin: 0; color: #fff; }
+.cb a { color: #fff; font-size: 1.2rem; }
+.cb .social-icons { display: flex; gap: 18px; margin: 0; }

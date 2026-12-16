@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import "./admin.css"; // Create this if you want styling
+import "../css/admin.css"; // Create this if you want styling
 
 const AdminOrders = () => {
   const [orders, setOrders] = useState([]);

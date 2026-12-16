@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import API from "../api";
 import { useNavigate } from "react-router-dom";
-import "./login.css";
+import "../css/login.css"; // ✅ Make sure this path is correct
 
 const Login = ({ setIsAuthenticated, setUserRole }) => {
   const [user, setUser] = useState({ email: "", password: "" });

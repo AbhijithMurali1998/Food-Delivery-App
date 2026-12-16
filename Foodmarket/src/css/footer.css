@@ -1,0 +1,13 @@
+.contact-container { width: min(640px, 92%); margin: 40px auto; padding: clamp(20px, 5vw, 40px); background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+.contact-content { text-align: center; }
+.contact-container .social-icons { display: flex; justify-content: center; gap: 22px; font-size: 1.8rem; color: var(--neon); }
+/* Footer */
+.contact-container .footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; margin-top: 48px; padding: 28px 6%; background: var(--leaf); color: #fff; }
+.contact-container .footer p { margin: 0; color: #fff; }
+.contact-container .footer a { color: #fff; font-size: 1.2rem; }
+.contact-container .footer .social-icons { display: flex; gap: 18px; margin: 0; }
+
+/* Photo background behind the card */
+body:has(.contact-container) { background: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.75)), url("../assets/contactback.jpg") center / cover fixed; }
+.contact-container { border: 0; border-radius: 28px; background: rgba(10,10,15,.92); box-shadow: 0 30px 80px rgba(0,0,0,.35); }
+.contact-container h2 { margin-top: 0; font-size: 2rem; color: var(--ink); }

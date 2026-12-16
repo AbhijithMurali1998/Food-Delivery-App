@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import API from "../api";
 import { useNavigate } from "react-router-dom";
-import "./sign.css";
+import "../css/sign.css"; // ✅ Make sure this path is correct
 
 const Signup = () => {
   const [user, setUser] = useState({ name: "", email: "", password: "" });

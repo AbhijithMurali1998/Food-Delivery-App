@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import API from "../api"; // ✅ Make sure this path is correct
-import "./orders.css";
+import "../css/orders.css"; // ✅ Make sure this path is correct
 
 const Orders = () => {
   const [orders, setOrders] = useState([]);
